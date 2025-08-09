@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Redux Counter Exercise</title>
+</head>
+<body>
+
+<input type="text" value="" placeholder="Enter Item for Menu" id="menu-item" />
+<button id="add_item" onclick=>Add Food</button>
+<ul id="food-list"></ul>
+<script>
+
+let store = ["Pasta","Noodles","Nan","Burger"];
+
+function reducer(state, action){
+    let item = document.getElementById("menu-item").value;
+    if(action.type=="add_item")  return [...state,item];
+}
+
+function dispatch(action){
+    store = reducer(store,action);
+    render();
+}
+
+function render() {
+    const ul = document.getElementById('food-list');
+    ul.innerHTML="";
+  
+    store.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+
+}
+
+document.getElementById('add_item').addEventListener('click', () => {
+  dispatch({ type: 'add_item' });
+});
+
+render();
+
+</script>
+
+</body>
+</html>
